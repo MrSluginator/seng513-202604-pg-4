@@ -63,13 +63,18 @@
 
 .tagsSelected {
   display: flex;
-  flex: 1 1 360px;
+  flex: none;
   flex-wrap: wrap;
   align-content: flex-start;
   align-items: center;
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--n7) 20%, transparent);
+}
+
+.emptyTags {
+  flex-basis: 100%;
+  color: var(--n6);
 }
 
 .selectedLabel {
@@ -239,6 +244,7 @@
   }
 
   .tagsSelected {
+    flex: 1 1 360px;
     padding-top: 6px;
     border-top: none;
   }
