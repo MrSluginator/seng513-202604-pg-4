@@ -28,27 +28,36 @@
       </div>
 
       <div class="profileContainer">
-        <div class="profilePicture" aria-hidden="true">
-          @if (user.value().profile_picture_url; as url) {
-            <img [src]="url" alt="Avatar" />
+        <div class="avatarWrapper">
+          <div class="profilePicture" aria-hidden="true">
+            @if (user.value().profile_picture_url; as url) {
+              <img [src]="url" alt="Avatar" />
+            } @else {
+              <f-icon name="profile" color="n0" size="xl" />
+            }
+          </div>
+          @if (isMe()) {
+            <f-button
+              class="settings"
+              icon="settings"
+              aria-label="Settings"
+              (click)="onSettings()"
+            />
           } @else {
-            <f-icon name="profile" color="n0" size="xl" />
+            <f-button
+              class="profileButton"
+              icon="spark"
+              aria-label="Donate spark"
+              [pressed]="sparked()"
+              (clicked)="onSpark()"
+              [disabled]="true"
+            />
           }
         </div>
         @if (isMe()) {
           <div class="actions">
             <f-button text="Log Out" (click)="onLogout()" />
-            <f-button class="settings" icon="settings" (click)="onSettings()" />
           </div>
-        } @else {
-          <f-button
-            class="profileButton"
-            icon="spark"
-            aria-label="Donate spark"
-            [pressed]="sparked()"
-            (clicked)="onSpark()"
-            [disabled]="true"
-          />
         }
       </div>
     </section>
@@ -76,7 +85,7 @@
             #menu
             [options]="sortOptions"
             [value]="filterSvc.filters().sort"
-            [text]="`Sort: ${menu.selectedLabel() ?? 'Relevance'}`"
+            [text]="`Sort: ${menu.selectedLabel()}`"
             label="Sort search results"
             [align]="'end'"
           />

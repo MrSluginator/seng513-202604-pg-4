@@ -16,8 +16,9 @@
       <f-event-grid
         size="l"
         [events]="featured()"
-        [display]="{ type: 'carousel', controls: true }"
-        /* [loading]="featured.isLoading()" */
+        [display]="{ type: 'carousel', controls: true, loop: true }"
+        /*
+        [loading]="featured.isLoading()" */
       />
     </div>
     <f-divider />
@@ -39,7 +40,7 @@
             #menu
             [options]="sortOptions"
             [value]="filterSvc.filters().sort"
-            [text]="`Sort: ${menu.selectedLabel() ?? 'Relevance'}`"
+            [text]="`Sort: ${menu.selectedLabel()}`"
             label="Sort search results"
             (selected)="onSortSelected($event)"
             [align]="'end'"
@@ -47,8 +48,11 @@
           <f-search-bar
             class="search"
             placeholder="Search events..."
+            menuTitle="Suggested Events"
+            directLabel="Matching Events"
             [search]="search"
             (resultSelected)="selectEvent($event)"
+            (submitted)="onSearchSubmitted($event)"
           >
             <ng-template
               fSearchResult
@@ -67,7 +71,8 @@
         size="m"
         [events]="feed()"
         [display]="{ type: 'grid', hidden: true }"
-        /* [loading]="feed.isLoading()" */
+        /*
+        [loading]="feed.isLoading()" */
       />
     </div>
   </div>

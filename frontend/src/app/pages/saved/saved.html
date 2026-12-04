@@ -16,7 +16,7 @@
         #menu
         [options]="sortOptions"
         [value]="filterSvc.filters().sort"
-        [text]="`Sort: ${menu.selectedLabel() ?? 'Relevance'}`"
+        [text]="`Sort: ${menu.selectedLabel()}`"
         label="Sort search results"
         (selected)="onSortSelected($event)"
         [align]="'end'"

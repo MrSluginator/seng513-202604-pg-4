@@ -286,11 +286,6 @@
     pointer-events: auto;
   }
 
-  .map-filter-action,
-  .sidebar-header {
-    display: none;
-  }
-
   .events-sidebar {
     position: static;
     inset: auto;

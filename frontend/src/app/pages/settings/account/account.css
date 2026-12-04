@@ -6,6 +6,7 @@
 }
 
 .pageTitle {
+  display: none;
   margin: 0 0 16px;
   font-size: 20px;
   font-weight: 600;
@@ -14,12 +15,12 @@
 .section {
   display: flex;
   flex-direction: column;
-  padding: 24px 32px;
+  padding: 16px;
 }
 
 .section h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -28,6 +29,13 @@
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+/* Label above field instead of beside it on mobile */
+.section:not(.profileSection) .row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .between {
@@ -46,8 +54,8 @@
 }
 
 .profilePicture {
-  width: 80px;
-  height: 80px;
+  width: 65px;
+  height: 65px;
   border-radius: 50%;
   background-color: var(--p7);
 }
@@ -58,43 +66,42 @@
   bottom: 0;
 }
 
+/* Input first, reset button underneath (as in the mobile mockup) */
 .passwordContainer {
   display: flex;
-  align-items: center;
+  flex-direction: column-reverse;
+  align-items: flex-start;
   gap: 12px;
 }
 
-/* Mobile */
+/* Desktop */
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .pageTitle {
-    display: none;
+    display: block;
   }
 
   .section {
-    padding: 16px;
+    padding: 24px 32px;
   }
 
   .section h3 {
-    font-size: 20px;
+    font-size: 24px;
   }
 
-  /* Label above field instead of beside it */
   .section:not(.profileSection) .row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
   }
 
-  /* Input first, reset button underneath (as in the mobile mockup) */
   .passwordContainer {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 12px;
+    flex-direction: row;
+    align-items: center;
   }
 
   .profilePicture {
-    width: 65px;
-    height: 65px;
+    width: 80px;
+    height: 80px;
   }
 }

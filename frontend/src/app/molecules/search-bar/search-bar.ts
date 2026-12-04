@@ -15,7 +15,6 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { from } from 'rxjs';
 import { TextInput } from '../../atoms/text-input/text-input';
 import type { SearchFn, SearchResult } from './search-bar.types';
@@ -31,7 +30,7 @@ export { SearchResultTemplate };
 
 @Component({
   selector: 'f-search-bar',
-  imports: [FormsModule, NgTemplateOutlet, TextInput],
+  imports: [NgTemplateOutlet, TextInput],
   styleUrl: './search-bar.css',
   templateUrl: './search-bar.html',
   host: {

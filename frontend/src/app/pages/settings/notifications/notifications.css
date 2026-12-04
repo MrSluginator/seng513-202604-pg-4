@@ -9,16 +9,21 @@
   font-weight: 600;
 }
 
+.pageTitle,
+:host > f-divider:first-of-type {
+  display: none;
+}
+
 .section {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 32px;
+  padding: 24px 16px;
 }
 
 .section h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -44,17 +49,17 @@
   gap: 12px;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .pageTitle,
   :host > f-divider:first-of-type {
-    display: none;
+    display: revert;
   }
 
   .section {
-    padding: 24px 16px;
+    padding: 24px 32px;
   }
 
   .section h3 {
-    font-size: 22px;
+    font-size: 24px;
   }
 }

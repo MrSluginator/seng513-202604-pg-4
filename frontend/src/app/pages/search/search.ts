@@ -5,6 +5,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
@@ -22,6 +23,7 @@ import { EventService } from '../../services/event-service';
 import { FilterService } from '../../services/filter-service';
 import { Event } from '../../../models/event.schema';
 import {
+  DEFAULT_FILTERS,
   FilterProps,
   Sort,
   SORT_OPTIONS,
@@ -64,7 +66,9 @@ export class Search {
   protected readonly trimmedQuery = computed(() => this.q().trim());
   protected readonly trimmedTag = computed(() => this.tag().trim());
 
-  protected readonly selectedSort = signal<SearchSort>('relevance');
+  protected readonly selectedSort = linkedSignal<SearchSort>(
+    () => this.filterSvc.filters().sort
+  );
 
   protected readonly sortOptions: MenuOption[] = [
     { value: 'relevance', label: 'Best Match' },
@@ -138,7 +142,7 @@ export class Search {
 
   protected clearSearch(): void {
     this.filterSvc.reset();
-    this.selectedSort.set('relevance');
+    this.selectedSort.set(DEFAULT_FILTERS.sort);
     this.router.navigate(['/search']);
   }
 

@@ -1,6 +1,5 @@
 .card {
   --tag-height: 32px;
-  --stats-row: 24px;
 
   display: flex;
   flex-direction: column;
@@ -38,15 +37,15 @@
 
   &.l {
     width: 100%;
-    max-width: 1200px;
-    height: 400px;
-    flex-direction: row-reverse;
+    max-width: 480px;
+    height: fit-content;
+    flex-direction: column;
     justify-content: center;
 
-    @media (max-width: 768px) {
-      max-width: 480px;
-      height: fit-content;
-      flex-direction: column;
+    @media (min-width: 768px) {
+      max-width: 1200px;
+      height: 400px;
+      flex-direction: row-reverse;
     }
   }
 
@@ -86,11 +85,15 @@
     aspect-ratio: 3 / 2;
   }
 
-  @media (max-width: 768px) {
-    .l & {
-      flex: none;
-      width: 100%;
-      aspect-ratio: 3 / 2;
+  .l & {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+
+    @media (min-width: 768px) {
+      flex: 1 1 0;
+      width: auto;
+      aspect-ratio: auto;
     }
   }
 
@@ -123,20 +126,25 @@
   }
 
   .l & {
-    flex: 1 0 0;
+    flex: none;
     min-height: 0;
+    gap: 10px;
+    padding: 0;
 
-    @media (max-width: 768px) {
-      flex: none;
-      gap: 10px;
-      padding: 0;
+    @media (min-width: 768px) {
+      flex: 1 0 0;
+      gap: 20px;
+      padding: 20px;
     }
   }
 
   .xl & {
-    @media (max-width: 768px) {
-      gap: 0;
-      padding: 0;
+    gap: 0;
+    padding: 0;
+
+    @media (min-width: 768px) {
+      gap: 20px;
+      padding: 20px;
     }
   }
 }
@@ -154,6 +162,15 @@
   .xl & {
     height: auto;
     min-height: 65px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
   }
 
   h3 {
@@ -173,15 +190,11 @@
     line-clamp: unset;
   }
 
-  @media (max-width: 768px) {
-    :is(.l, .xl) & {
-      padding: 10px 20px;
-    }
+  :is(.l, .xl) & {
+    padding: 10px 20px;
 
-    .xl & {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
+    @media (min-width: 768px) {
+      padding: 0;
     }
   }
 }
@@ -193,10 +206,13 @@
   justify-content: flex-end;
   align-items: center;
 
-  @media (max-width: 768px) {
-    .xl & {
-      flex-direction: row-reverse;
-      justify-content: space-between;
+  .xl & {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: flex-end;
     }
   }
 }
@@ -244,19 +260,17 @@
 
   .xl & {
     z-index: 1;
-    order: 4;
+    order: 2;
     flex-wrap: wrap;
     align-items: flex-start;
     height: auto;
-    padding: 0 10px;
+    padding: 10px 20px;
     overflow: visible;
     mask-image: none;
-  }
 
-  @media (max-width: 768px) {
-    .xl & {
-      order: 2;
-      padding: 10px 20px;
+    @media (min-width: 768px) {
+      order: 4;
+      padding: 0 10px;
     }
   }
 }
@@ -280,14 +294,14 @@
   }
 
   .l & {
-    flex: 1 1 0;
-    height: auto;
+    flex: none;
+    height: 170px;
     min-height: 0;
     overflow: hidden;
 
-    @media (max-width: 768px) {
-      flex: none;
-      height: 170px;
+    @media (min-width: 768px) {
+      flex: 1 1 0;
+      height: auto;
     }
   }
 
@@ -328,13 +342,14 @@
 }
 
 .creator-text {
+  display: none;
   margin: 0;
   white-space: nowrap;
 }
 
-@container actions (max-width: 480px) {
+@container actions (min-width: 481px) {
   .creator-text {
-    display: none;
+    display: block;
   }
 }
 
@@ -367,25 +382,33 @@
   min-width: 0;
   overflow: hidden;
 
-  .xl & {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    height: auto;
-    overflow: visible;
-    gap: 10px;
+  :is(.l, .xl) & {
     --location-basis: 100%;
+    flex-wrap: wrap;
+    height: calc(var(--stats-row) * 2 + 10px);
+    gap: 10px;
+    padding: 0 20px;
+
+    @media (min-width: 768px) {
+      gap: 8px;
+      padding: 0;
+    }
   }
 
-  :is(.l, .xl) & {
-    gap: 8px;
+  .l & {
+    @media (min-width: 768px) {
+      --location-basis: 0;
+      flex-wrap: nowrap;
+      height: var(--stats-row);
+    }
+  }
 
-    @media (max-width: 768px) {
-      --location-basis: 100%;
+  .xl & {
+    align-items: flex-start;
+    overflow: visible;
 
-      flex-wrap: wrap;
-      height: calc(var(--stats-row) * 2 + 10px);
-      gap: 10px;
-      padding: 0 20px;
+    @media (min-width: 768px) {
+      height: auto;
     }
   }
 }

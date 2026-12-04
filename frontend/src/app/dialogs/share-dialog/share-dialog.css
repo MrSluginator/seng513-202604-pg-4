@@ -1,6 +1,8 @@
 .dialog {
   display: flex;
-  width: 388px;
+  width: 100%;
+  max-width: 388px;
+  box-sizing: border-box;
   padding: 20px;
   flex-direction: column;
   align-items: flex-start;

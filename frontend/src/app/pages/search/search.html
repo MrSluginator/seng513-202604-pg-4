@@ -37,8 +37,8 @@
             #menu
             class="sort"
             [options]="sortOptions"
-            [value]="filterSvc.filters().sort"
-            [text]="`Sort: ${menu.selectedLabel() ?? 'Relevance'}`"
+            [value]="selectedSort()"
+            [text]="`Sort: ${menu.selectedLabel()}`"
             label="Sort search results"
             (selected)="onSortSelected($event)"
             [align]="'end'"

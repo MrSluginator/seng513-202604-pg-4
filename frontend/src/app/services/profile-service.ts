@@ -21,10 +21,16 @@ export class ProfileService {
 
   getUserEvents(userId: () => string, filters: () => FilterProps) {
     return httpResource(
-      () => ({
-        url: `${this.base}/${userId()}/events`,
-        params: toHttpParams(EventQuery.parse(filters())),
-      }),
+      () =>
+        isUUID(userId())
+          ? {
+              url: `${this.base}/${userId()}/events`,
+              params: toHttpParams({
+                ...EventQuery.parse(filters()),
+                include_past: true,
+              }),
+            }
+          : undefined,
       {
         parse: EventList.parse,
         defaultValue: { total: 0, items: [] },

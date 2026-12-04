@@ -26,7 +26,7 @@ export const SORT_OPTIONS: MenuOption<Sort>[] = [
 ];
 
 export const FilterProps = z.object({
-  sort: Sort.default('start_time'),
+  sort: Sort.default('rating'),
   sortDirection: z.enum(['asc', 'desc']).default('desc'),
   limit: z.number().int().min(1).max(100).default(20),
   offset: z.number().int().min(0).default(0),
@@ -51,7 +51,7 @@ export const EventQuery = FilterProps.transform((f) => {
     (cat) => f.categories[cat]
   );
   return {
-    sort: f.sort === 'distance' && !hasLocations ? 'start_time' : f.sort,
+    sort: f.sort === 'distance' && !hasLocations ? 'rating' : f.sort,
     order: f.sortDirection,
     limit: f.limit,
     offset: f.offset,

@@ -5,22 +5,35 @@
       class="track"
       tabindex="-1"
       (scroll)="onScroll($event)"
+      (scrollend)="onScrollEnd()"
       (pointerdown)="cancelTarget()"
       (wheel)="cancelTarget()"
     >
-      @for (item of items(); track getKey()(item, $index)) {
+      @for (slide of renderedSlides(); track slide.key) {
         <div
           class="slide"
           role="group"
           aria-roledescription="slide"
-          [attr.inert]="$index === index() ? null : ''"
+          [attr.aria-hidden]="slide.isClone ? 'true' : null"
+          [attr.inert]="
+            !slide.isClone && slide.realIndex === index() ? null : ''
+          "
           [attr.aria-label]="
-            itemLabel() + ' ' + ($index + 1) + ' of ' + items().length
+            slide.isClone
+              ? null
+              : itemLabel() +
+                ' ' +
+                (slide.realIndex + 1) +
+                ' of ' +
+                items().length
           "
         >
           <ng-container
             [ngTemplateOutlet]="template()"
-            [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+            [ngTemplateOutletContext]="{
+              $implicit: slide.item,
+              index: slide.realIndex,
+            }"
           />
         </div>
       }
@@ -30,7 +43,7 @@
       <div class="controls">
         <f-button
           icon="left"
-          [disabled]="isFirst()"
+          [disabled]="prevDisabled()"
           [label]="'Previous ' + itemLabel()"
           (click)="step(-1)"
         />
@@ -51,7 +64,7 @@
 
         <f-button
           icon="right"
-          [disabled]="isLast()"
+          [disabled]="nextDisabled()"
           [label]="'Next ' + itemLabel()"
           (click)="step(1)"
         />
