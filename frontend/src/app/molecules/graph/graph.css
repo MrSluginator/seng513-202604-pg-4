@@ -5,7 +5,7 @@
 
 .content {
   display: flex;
-  height: 200px;
+  height: min-content;
   padding: 0 10px;
   flex-direction: column;
   align-items: flex-start;
@@ -19,12 +19,17 @@
   padding: 10px 0;
 }
 
+.long-title {
+  display: none;
+}
+
 .chart {
   display: grid;
   flex: 1 0 0;
   align-self: stretch;
   grid-template-rows: minmax(0, 1fr) fit-content(100%);
-  grid-template-columns: fit-content(100%) minmax(0, 1fr);
+  grid-template-columns: 80px 1fr;
+  height: 130px;
 }
 
 .y-axis {
@@ -51,6 +56,11 @@
   grid-row: 2 / span 1;
   grid-column: 2 / span 1;
   justify-self: stretch;
+  font-size: 0.9rem;
+}
+
+.x-axis .minor {
+  display: none;
 }
 
 .plot {
@@ -78,47 +88,50 @@
 .line {
   fill: none;
   stroke: var(--s4);
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-.compact {
+.full {
   display: none;
 }
 
-@container (max-width: 520px) {
+.compact {
+  display: flex;
+}
+
+@container (min-width: 521px) {
   .long-title {
-    display: none;
+    display: revert;
   }
 
   .content {
-    height: min-content;
+    height: 200px;
   }
 
   .chart {
-    grid-template-columns: 80px 1fr;
-    height: 130px;
-  }
-
-  .y-axis {
-    padding: 0 4px;
+    grid-template-columns: fit-content(100%) minmax(0, 1fr);
+    height: auto;
   }
 
   .full {
-    display: none;
+    display: revert;
   }
+
   .compact {
-    display: flex;
+    display: none;
   }
 
   .line {
-    stroke-width: 2.5;
+    stroke-width: 3;
   }
+
   .x-axis {
-    font-size: 0.9rem;
+    font-size: inherit;
   }
+
   .x-axis .minor {
-    display: none;
+    display: revert;
   }
 }

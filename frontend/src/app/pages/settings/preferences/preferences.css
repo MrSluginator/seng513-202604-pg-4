@@ -4,6 +4,7 @@
 }
 
 .pageTitle {
+  display: none;
   margin: 0 0 16px;
   font-size: 20px;
   font-weight: 600;
@@ -15,12 +16,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 32px;
+  padding: 24px 16px;
 }
 
 .sectionTitle {
   margin: 0;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -34,7 +35,7 @@
 
 .description {
   margin: 0;
-  max-width: 280px;
+  max-width: none;
 }
 
 .toggleRow {
@@ -46,18 +47,18 @@
   font-size: 14px;
 }
 
-/* Preferred tags: controls on the left, selected tags on the right */
+/* Preferred tags: stacked on mobile, side-by-side on desktop */
 
 .tagsSection {
-  flex-direction: row;
-  gap: 32px;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .tagsControls {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  flex: 0 1 460px;
+  flex: none;
 }
 
 .tagsSelected {
@@ -67,12 +68,13 @@
   align-content: flex-start;
   align-items: center;
   gap: 8px;
-  padding-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--n7) 20%, transparent);
 }
 
 .selectedLabel {
   margin-right: 4px;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .chip {
@@ -95,7 +97,7 @@
   background-color: color-mix(in srgb, var(--p6) 30%, var(--p1));
   color: var(--n7);
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -121,8 +123,19 @@
   pointer-events: none;
 }
 
-.inviteLabel {
+/* Invite button is a short "Invite" label without the icon on mobile */
+.inviteLabelDesktop,
+.inviteIcon {
   display: none;
+}
+
+.inviteLabel {
+  display: inline;
+}
+
+.inviteButton {
+  justify-content: center;
+  min-width: 140px;
 }
 
 .circleButton {
@@ -196,62 +209,59 @@
   outline-offset: 2px;
 }
 
-/* Mobile */
+/* Desktop */
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .pageTitle {
-    display: none;
+    display: block;
   }
 
   .section {
-    padding: 24px 16px;
+    padding: 24px 32px;
   }
 
   .sectionTitle {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .description {
-    max-width: none;
+    max-width: 280px;
   }
 
-  /* Stack controls above selected tags with a horizontal divider */
+  /* Controls on the left, selected tags on the right */
   .tagsSection {
-    flex-direction: column;
-    gap: 12px;
+    flex-direction: row;
+    gap: 32px;
   }
 
   .tagsControls {
-    flex: none;
-    padding-right: 0;
-    border-right: none;
+    flex: 0 1 460px;
   }
 
   .tagsSelected {
-    padding-top: 12px;
-    border-top: 1px solid color-mix(in srgb, var(--n7) 20%, transparent);
+    padding-top: 6px;
+    border-top: none;
   }
 
   .selectedLabel {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .pill {
-    font-size: 14px;
+    font-size: 16px;
   }
 
-  /* Invite button is a short "Invite" label without the icon */
   .inviteLabelDesktop,
   .inviteIcon {
-    display: none;
+    display: revert;
   }
 
   .inviteLabel {
-    display: inline;
+    display: none;
   }
 
   .inviteButton {
-    justify-content: center;
-    min-width: 140px;
+    justify-content: flex-start;
+    min-width: 0;
   }
 }

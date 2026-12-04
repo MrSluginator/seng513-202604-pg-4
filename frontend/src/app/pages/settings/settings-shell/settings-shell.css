@@ -5,11 +5,12 @@
 
 .shell {
   display: flex;
+  flex-direction: column;
   align-items: stretch;
   gap: 20px;
   width: 100%;
   min-height: calc(100vh - 100px);
-  padding: 12px;
+  padding: 12px 16px 100px;
   box-sizing: border-box;
 }
 
@@ -17,10 +18,10 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 300px;
-  padding: 16px;
+  width: 100%;
+  padding: 0;
   box-sizing: border-box;
-  background-color: var(--p1);
+  background-color: transparent;
   border-radius: 24px 24px 0 0;
   gap: 20px;
 }
@@ -31,7 +32,7 @@
   justify-content: space-between;
   padding: 12px 10px;
   color: var(--n7);
-  font-size: 16px;
+  font-size: 14px;
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color 0.2s ease;
@@ -60,13 +61,19 @@
 .content {
   flex: 1;
   min-width: 0;
+  padding: 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
 }
 
-.heading {
+.shell.has-child .sidebar,
+.shell:not(.has-child) .content {
   display: none;
+}
+
+.heading {
+  display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
@@ -92,7 +99,7 @@
 }
 
 .desktop-heading {
-  display: block;
+  display: none;
   padding: 20px 0;
   align-self: stretch;
 }
@@ -112,36 +119,32 @@
   gap: 10px;
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .shell {
-    flex-direction: column;
-    padding: 12px 16px 100px;
+    flex-direction: row;
+    padding: 12px;
   }
 
   .sidebar {
-    width: 100%;
-    padding: 0;
-    background-color: transparent;
+    width: 300px;
+    padding: 16px;
+    background-color: var(--p1);
   }
 
   .sidebarItem {
-    font-size: 14px;
-  }
-
-  .content {
-    padding: 0;
+    font-size: 16px;
   }
 
   .shell.has-child .sidebar,
   .shell:not(.has-child) .content {
-    display: none;
-  }
-
-  .heading {
     display: flex;
   }
 
-  .desktop-heading {
+  .heading {
     display: none;
+  }
+
+  .desktop-heading {
+    display: block;
   }
 }

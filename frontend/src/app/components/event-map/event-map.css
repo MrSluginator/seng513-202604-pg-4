@@ -48,8 +48,6 @@
   stroke-width: 2;
 }
 
-@media (max-width: 767) {
-  :host ::ng-deep .leaflet-control-zoom {
-    display: block;
-  }
+:host ::ng-deep .leaflet-control-zoom {
+  display: block;
 }
