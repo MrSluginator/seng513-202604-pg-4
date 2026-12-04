@@ -1,9 +1,8 @@
 <f-text-input
   icon="search"
   [placeholder]="placeholder()"
-  [ngModel]="query()"
-  [ngModelOptions]="{ standalone: true }"
-  (ngModelChange)="onQueryChange($event)"
+  [value]="query()"
+  (valueChange)="onQueryChange($event ?? '')"
   (focusin)="open()"
   (keydown)="onKeydown($event)"
   [showError]="false"

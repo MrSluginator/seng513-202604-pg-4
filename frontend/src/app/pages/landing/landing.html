@@ -48,8 +48,11 @@
           <f-search-bar
             class="search"
             placeholder="Search events..."
+            menuTitle="Suggested Events"
+            directLabel="Matching Events"
             [search]="search"
             (resultSelected)="selectEvent($event)"
+            (submitted)="onSearchSubmitted($event)"
           >
             <ng-template
               fSearchResult

@@ -85,11 +85,13 @@ export class Landing {
   protected readonly sortOptions: MenuOption[] = SORT_OPTIONS;
 
   protected readonly search: SearchFn<Event> = async (query) => {
-    const response = await this.eventApi.fetchEvents(this.filterSvc.filters());
+    const response = await this.eventApi.fetchEvents({
+      ...this.filterSvc.filters(),
+      query,
+    });
     return response.items
-      .filter((event) => scoreEventRelevance(event, query) > 0)
       .sort(
-        (a, b) => scoreEventRelevance(a, query) - scoreEventRelevance(b, query)
+        (a, b) => scoreEventRelevance(b, query) - scoreEventRelevance(a, query)
       )
       .map((event) => ({ label: event.title, value: event }));
   };
@@ -114,8 +116,14 @@ export class Landing {
     this.filterSvc.patch({ sort: value as Sort });
   }
 
-  private selectEvent(result: SearchResult<Event>): void {
+  protected selectEvent(result: SearchResult<Event>): void {
     this.router.navigate(['/event', result.value.id]);
+  }
+
+  protected onSearchSubmitted(query: string): void {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    this.router.navigate(['/search'], { queryParams: { q: trimmed } });
   }
 
   private scrollToFeed(): void {
