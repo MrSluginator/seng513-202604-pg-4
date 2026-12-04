@@ -2,8 +2,10 @@ import { Sort } from '../../../models/filters.schema';
 import {
   Component,
   computed,
+  DestroyRef,
   ElementRef,
   inject,
+  signal,
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
@@ -53,17 +55,22 @@ export class Landing {
   private readonly savedEventApi = inject(SavedEventService);
   private readonly navbarSvc = inject(NavbarService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly desktopQuery = window.matchMedia('(min-width: 768px)');
+  private readonly isDesktop = signal(this.desktopQuery.matches);
 
   private readonly _featured = this.eventApi.getFeatured();
   private readonly _feed = this.eventApi.listEvents(this.filterSvc.filters);
 
-  protected readonly featured = computed(
-    () =>
+  protected readonly featured = computed(() => {
+    const items =
       this._featured.value().items.map((event) => ({
         ...event,
         is_saved: this.savedEventApi.isSaved(event.id),
-      })) || []
-  );
+      })) || [];
+    return this.isDesktop() ? items : items.slice(0, 5);
+  });
   protected readonly feed = computed(
     () =>
       this._feed.value().items.map((event) => ({
@@ -88,6 +95,14 @@ export class Landing {
   };
 
   constructor() {
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      this.isDesktop.set(event.matches);
+    };
+    this.desktopQuery.addEventListener('change', onMediaChange);
+    this.destroyRef.onDestroy(() => {
+      this.desktopQuery.removeEventListener('change', onMediaChange);
+    });
+
     this.navbarSvc.setSearch<Event>({
       placeholder: 'Search events...',
       search: this.search,
