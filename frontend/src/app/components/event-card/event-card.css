@@ -1,6 +1,5 @@
 .card {
   --tag-height: 32px;
-  --stats-row: 24px;
 
   display: flex;
   flex-direction: column;
@@ -251,7 +250,7 @@
   overflow: hidden;
   mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
 
-  > * {
+  >* {
     flex: none;
   }
 
