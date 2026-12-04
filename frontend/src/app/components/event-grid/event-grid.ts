@@ -13,6 +13,7 @@ import { EventCard } from '../event-card/event-card';
 export interface CarouselDisplay {
   type: 'carousel';
   controls: boolean;
+  loop?: boolean;
 }
 
 export interface GridDisplay {

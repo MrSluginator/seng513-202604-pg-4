@@ -8,6 +8,7 @@
       itemLabel="event"
       [overlay]="false"
       [showControls]="c.controls"
+      [loop]="c.loop ?? false"
     >
       <ng-template let-event>
         <f-event-card [size]="size()" [event]="event" />
