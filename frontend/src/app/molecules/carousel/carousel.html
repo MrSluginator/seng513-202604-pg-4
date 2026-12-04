@@ -15,11 +15,17 @@
           role="group"
           aria-roledescription="slide"
           [attr.aria-hidden]="slide.isClone ? 'true' : null"
-          [attr.inert]="!slide.isClone && slide.realIndex === index() ? null : ''"
+          [attr.inert]="
+            !slide.isClone && slide.realIndex === index() ? null : ''
+          "
           [attr.aria-label]="
             slide.isClone
               ? null
-              : itemLabel() + ' ' + (slide.realIndex + 1) + ' of ' + items().length
+              : itemLabel() +
+                ' ' +
+                (slide.realIndex + 1) +
+                ' of ' +
+                items().length
           "
         >
           <ng-container
