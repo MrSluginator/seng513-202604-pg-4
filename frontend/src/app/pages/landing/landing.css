@@ -106,17 +106,22 @@
 
 .feed-header {
   display: flex;
-  justify-content: stretch;
+  justify-content: center;
+  align-items: center;
   position: sticky;
   top: 20px;
   z-index: 9;
+  width: 100%;
+  box-sizing: border-box;
   background-color: color-mix(in srgb, var(--n0) 80%, transparent);
-  border-radius: 16px;
-  padding-left: 10px;
+  border-radius: 32px;
+  padding: 0;
 
   @media (min-width: 768px) {
+    position: static;
     justify-content: space-between;
-    top: 132px;
+    border-radius: 16px;
+    padding-left: 10px;
   }
 }
 
@@ -125,6 +130,7 @@
   display: flex;
   flex-direction: column;
   align-self: stretch;
+  min-width: 0;
 }
 
 .feed {
@@ -142,10 +148,24 @@
   align-items: center;
   gap: 10px;
   width: 100%;
+  min-width: 0;
 
   @media (min-width: 768px) {
     width: auto;
   }
+}
+
+.filters {
+  align-items: stretch;
+
+  @media (min-width: 768px) {
+    align-items: center;
+  }
+}
+
+.filters f-filter-button {
+  display: flex;
+  flex-shrink: 0;
 }
 
 .tags,
@@ -166,7 +186,8 @@
 }
 
 .search {
-  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
 
   @media (min-width: 768px) {
     display: none;
