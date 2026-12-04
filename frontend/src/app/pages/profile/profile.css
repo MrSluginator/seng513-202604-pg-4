@@ -17,7 +17,14 @@
   gap: 10px;
   position: relative;
   flex-shrink: 0;
-  order: 1;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.avatarWrapper {
+  position: relative;
+  display: inline-flex;
 }
 
 .profilePicture {
@@ -45,33 +52,34 @@
 }
 
 .hero {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: 16px 20px;
+  gap: 8px 20px;
   padding: 32px 0 24px; /* .profile already pads the sides */
 }
 
 .info {
   display: flex;
   flex-direction: column;
-  order: 2;
-  flex: 1;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
   min-width: 0;
   align-items: flex-start;
   text-align: left;
   gap: 4px;
 }
 
-/* Row 2 on mobile: data underneath, full width */
+/* Sparks right below the bio on mobile */
 .data {
   display: flex;
-  order: 4;
-  flex: 0 0 100%;
-  align-self: auto;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .data-item {
@@ -88,7 +96,7 @@
 }
 
 .bio {
-  margin: 0 0 12px;
+  margin: 0;
 }
 
 .event-grid {
@@ -100,6 +108,10 @@
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 12px;
+}
+
+.socials:empty {
+  display: none;
 }
 
 .events-header {
@@ -174,20 +186,23 @@
 }
 
 .settings {
-  display: block;
+  display: flex;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  order: 3;
-  align-self: flex-start;
-  align-items: flex-end;
+  align-items: center;
   gap: 10px;
 }
 
 @media (min-width: 768px) {
   .hero {
+    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-end;
     gap: 24px;
@@ -196,13 +211,19 @@
 
   .profileContainer {
     order: 0;
+    align-self: auto;
   }
 
   .info {
     order: 0;
     flex: initial;
+    align-self: auto;
     align-items: flex-end;
     text-align: right;
+  }
+
+  .bio {
+    margin: 0 0 12px;
   }
 
   .settings {
