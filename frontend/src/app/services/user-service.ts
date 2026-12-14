@@ -2,7 +2,7 @@ import { Service, inject } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable, defer, map, tap } from 'rxjs';
 import { z } from 'zod';
-import { environment } from '../../environments/environment';
+import { environment } from '../../environments/.env';
 import { AuthService } from './auth-service';
 import { Tag } from '../../models/tag.schema';
 import {
