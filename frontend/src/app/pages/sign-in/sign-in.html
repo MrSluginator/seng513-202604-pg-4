@@ -9,11 +9,7 @@
   </div>
 </div>
 <main class="form">
-  <f-tab-group
-    [options]="tabs"
-    [ngModel]="mode()"
-    (ngModelChange)="switchTo($event)"
-  />
+  <f-tab-group [options]="tabs" [value]="mode()" />
   <div class="content">
     <div class="column">
       <f-logo size="xl" class="mobile" />

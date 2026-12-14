@@ -1,11 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  forwardRef,
-  input,
-  signal,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, computed, input, model } from '@angular/core';
+import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
 let nextId = 0;
 
@@ -13,46 +7,33 @@ let nextId = 0;
   selector: 'f-text-field',
   styleUrl: './text-field.css',
   templateUrl: './text-field.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => TextField),
-      multi: true,
-    },
-  ],
 })
-export class TextField implements ControlValueAccessor {
+export class TextField implements FormValueControl<string | null> {
   label = input<string>();
   placeholder = input<string>();
+  error = input<string | null>();
+  showError = input<boolean>(true);
   id = input<string>(`f-text-field-${nextId++}`);
 
-  protected value = signal('');
-  protected disabled = signal(false);
+  readonly value = model<string | null>('');
+  readonly touched = model(false);
+  readonly disabled = input(false);
+  readonly readonly = input(false);
+  readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
 
-  private onChange!: (value: string) => void;
-  protected onTouched!: () => void;
+  protected displayError = computed(
+    () =>
+      this.error() ??
+      (this.touched() ? this.errors()[0]?.message : null) ??
+      null
+  );
+  protected errorId = computed(() => `${this.id()}-error`);
 
   protected handleInput(event: Event): void {
-    const next = (event.target as HTMLTextAreaElement).value;
-    this.value.set(next);
-    this.onChange(next);
+    this.value.set((event.target as HTMLInputElement).value);
   }
 
-  // ControlValueAccessor
-  writeValue(value: string | null): void {
-    this.value.set(value ?? '');
-  }
-
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
+  protected onTouched(): void {
+    this.touched.set(true);
   }
 }

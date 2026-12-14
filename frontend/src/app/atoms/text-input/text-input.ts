@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  model,
-  output,
-} from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { Icon } from '../icon/icon';
 import { IconName } from '../icon/icons';
@@ -17,7 +10,6 @@ let nextId = 0;
   selector: 'f-text-input',
   styleUrl: './text-input.css',
   templateUrl: './text-input.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextInput implements FormValueControl<string | null> {
   // [formField] sets these, and [(value)] works too.
