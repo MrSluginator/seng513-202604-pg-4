@@ -1,7 +1,7 @@
 import { EventQuery } from './../../models/filters.schema';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, linkedSignal, Service } from '@angular/core';
-import { environment } from '../../environments/environment';
+import { environment } from '../../environments/.env';
 import {
   SavedEventList,
   SavedEventStatus,

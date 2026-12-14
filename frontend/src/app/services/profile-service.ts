@@ -1,6 +1,6 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { environment } from '../../environments/environment';
+import { environment } from '../../environments/.env';
 import { isUUID } from '../../utils/validation';
 import { Profile } from '../../models/user.schema';
 import { EventQuery, FilterProps } from '../../models/filters.schema';

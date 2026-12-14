@@ -38,6 +38,9 @@ htmlcov/
 # Environment files
 .env
 .env*.local
+.env.ts
+.env*.local.ts
+.env.prod
 
 # IDEs & System files
 .vscode/
@@ -46,4 +49,3 @@ htmlcov/
 *.swo
 .DS_Store
 Thumbs.db
-.env.prod
